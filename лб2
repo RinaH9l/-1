@@ -1,0 +1,50 @@
+function manyChecks() {
+  const a = Math.floor(Math.random() * 20) + 1;
+  console.log(`a = ${a}`);
+
+  let result = '';
+
+  // Проверка a > 10
+  result += a > 10 ? 'a is bigger than 10' : 'a is less than or equal to 10';
+
+  if (a === 5) {
+    result += ' an example of a special case';
+  }
+
+  if (a === 15) {
+    result += ' but a is not 15';
+  }
+
+  // Проверка a > 5
+  result += a > 5 ? ' and a is greater than 5' : ' and a is less than or equal to 5';
+
+  // Проверка четности
+  result += a % 2 !== 0 ? ' and a is odd' : ' and a is even';
+
+  return result;
+}
+
+console.log(manyChecks());
+
+function manyChecksAlternative() {
+  const a = Math.floor(Math.random() * 20) + 1;
+  console.log(`a = ${a}`);
+
+  const conditions = {
+    isGreaterThanTen: () => a > 10 ? 'a is bigger than 10' : 'a is less than or equal to 10',
+    isSpecialCase: () => a === 5 ? ' an example of a special case' : '',
+    isNotFifteen: () => a === 15 ? ' but a is not 15' : '',
+    isGreaterThanFive: () => a > 5 ? ' and a is greater than 5' : ' and a is less than or equal to 5',
+    isOddOrEven: () => a % 2 !== 0 ? ' and a is odd' : ' and a is even',
+  };
+
+  let result = conditions.isGreaterThanTen() +
+               conditions.isSpecialCase() +
+               conditions.isNotFifteen() +
+               conditions.isGreaterThanFive() +
+               conditions.isOddOrEven();
+
+  return result;
+}
+
+console.log(manyChecksAlternative());
